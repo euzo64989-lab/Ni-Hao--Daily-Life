@@ -1,0 +1,1735 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตะลุยชีวิตประจำวันในจีน (Ni Hao! Daily Life)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt (Thai) & Noto Sans SC (Chinese) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FFFBF5',
+                        creamDark: '#F5EFE6',
+                        vermilion: '#D93829',
+                        vermilionDark: '#B82A1D',
+                        amberLantern: '#F59E0B',
+                        jade: '#10B981',
+                        charcoal: '#1F2937',
+                    },
+                    fontFamily: {
+                        thai: ['"Prompt"', 'sans-serif'],
+                        cn: ['"Noto Sans SC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Prompt', 'Noto Sans SC', sans-serif;
+            background-color: #FFFBF5;
+            background-image:
+                radial-gradient(rgba(217, 56, 41, 0.04) 1px, transparent 1px),
+                radial-gradient(rgba(245, 158, 11, 0.05) 1px, #FFFBF5 1px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+            color: #1F2937;
+            overflow-x: hidden;
+        }
+
+        .font-cn {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-gentle-bounce {
+            animation: gentleBounce 2.4s ease-in-out infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.38s ease-in-out;
+        }
+
+        @keyframes coinPop {
+            0% { opacity: 0; transform: translateY(10px) scale(0.7); }
+            30% { opacity: 1; transform: translateY(-12px) scale(1.15); }
+            100% { opacity: 0; transform: translateY(-42px) scale(1); }
+        }
+        .animate-coin-pop {
+            animation: coinPop 0.95s ease-out forwards;
+        }
+
+        /* Speech Bubble Pointer */
+        .bubble-arrow::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 24px;
+            width: 0;
+            height: 0;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-right: 10px solid #FFFFFF;
+        }
+        @media (max-width: 639px) {
+            .bubble-arrow::before {
+                left: 50%;
+                top: -10px;
+                transform: translateX(-50%);
+                border-left: 8px solid transparent;
+                border-right: 8px solid transparent;
+                border-bottom: 10px solid #FFFFFF;
+                border-top: none;
+            }
+        }
+
+        .hidden-view {
+            display: none !important;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #F5EFE6; }
+        ::-webkit-scrollbar-thumb { background: #F59E0B; border-radius: 4px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ==================== TOP NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-amber-200/80 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+            <!-- Logo -->
+            <button onclick="navigate('home')" class="flex items-center gap-2.5 group focus:outline-none text-left">
+                <div class="w-10 h-10 rounded-xl bg-vermilion text-white flex items-center justify-center font-cn font-bold text-xl shadow-md group-hover:scale-105 transition-transform">
+                    好
+                </div>
+                <div>
+                    <div class="text-base sm:text-lg font-bold text-vermilion leading-tight">ตะลุยชีวิตประจำวันในจีน</div>
+                    <div class="text-[11px] sm:text-xs text-amber-700 font-medium">Ni Hao! Daily Life</div>
+                </div>
+            </button>
+
+            <!-- Right Controls -->
+            <div class="flex items-center gap-2">
+                <!-- Coins Badge -->
+                <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-100/90 border border-amber-300 text-amber-900 font-bold text-sm">
+                    <span>🪙</span>
+                    <span id="header-coins">0</span>
+                    <span class="text-xs font-semibold">¥</span>
+                </div>
+
+                <!-- SFX Toggle -->
+                <button id="btn-sfx" onclick="toggleSfx()" title="เปิด/ปิดเสียงเอฟเฟกต์" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-white border border-amber-200 hover:bg-amber-50 text-charcoal text-sm font-medium shadow-sm transition-colors flex items-center gap-1.5">
+                    <span id="sfx-icon">🔊</span>
+                    <span class="hidden md:inline" id="sfx-text">เสียง</span>
+                </button>
+
+                <!-- Home Button (visible outside home) -->
+                <button id="btn-home" onclick="navigate('home')" class="hidden px-3 py-2 rounded-xl bg-vermilion hover:bg-vermilionDark text-white text-sm font-medium shadow-sm transition-colors flex items-center gap-1.5">
+                    <span>🗺️</span>
+                    <span class="hidden sm:inline">เลือกด่าน</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs sm:max-w-sm pointer-events-none"></div>
+
+    <!-- Custom Reset Confirmation Modal (No browser confirm/alert) -->
+    <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-amber-200 text-center space-y-4 animate-fade-in">
+            <div class="text-4xl">🔄</div>
+            <h3 class="text-lg font-bold text-charcoal">รีเซ็ตความคืบหน้าทั้งหมด?</h3>
+            <p class="text-sm text-gray-600">ดาว เหรียญ (¥) และประวัติการผ่านด่านทั้งหมดจะถูกล้างและเริ่มต้นใหม่</p>
+            <div class="flex gap-3 pt-2">
+                <button onclick="closeResetModal()" class="flex-1 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-charcoal font-semibold text-sm transition-colors">
+                    ยกเลิก
+                </button>
+                <button onclick="confirmResetProgress()" class="flex-1 py-2.5 rounded-xl bg-vermilion hover:bg-vermilionDark text-white font-semibold text-sm transition-colors">
+                    ยืนยันรีเซ็ต
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ==================== VIEW 1: HOME / SCENARIO MAP ==================== -->
+        <section id="view-home" class="space-y-7 animate-fade-in">
+
+            <!-- Hero Progress Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-vermilion via-red-600 to-red-800 text-white p-6 sm:p-8 shadow-xl border border-amber-400/30">
+                <div class="absolute -right-4 -bottom-8 text-[140px] font-cn font-bold text-white/10 select-none pointer-events-none leading-none">
+                    吃
+                </div>
+                <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-xl">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-100 text-xs font-semibold">
+                            🏮 ฝึกพูดภาษาจีนจากสถานการณ์จริงในชีวิตประจำวัน
+                        </span>
+                        <h1 class="text-2xl sm:text-3xl font-bold leading-snug">
+                            พร้อมออกไปสั่งอาหารและเที่ยวเมืองจีนหรือยัง?
+                        </h1>
+                        <p class="text-red-100 text-sm sm:text-base">
+                            จำลองบทสนทนาจริง 5 ด่าน ตั้งแต่สั่งก๋วยเตี๋ยว ชานมไข่มุก ต่อราคาผลไม้ ไปจนถึงขึ้นรถไฟฟ้า
+                        </p>
+                    </div>
+
+                    <!-- Progress Stats -->
+                    <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+                        <div class="bg-white/15 backdrop-blur-sm border border-white/20 rounded-2xl p-3 text-center">
+                            <div class="text-xs text-amber-200">ดาวสะสม</div>
+                            <div class="text-xl sm:text-2xl font-bold mt-0.5"><span id="stat-stars">0</span><span class="text-sm text-amber-200">/15</span></div>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-sm border border-white/20 rounded-2xl p-3 text-center">
+                            <div class="text-xs text-amber-200">เหรียญ</div>
+                            <div class="text-xl sm:text-2xl font-bold text-amber-300 mt-0.5"><span id="stat-coins">0</span>¥</div>
+                        </div>
+                        <div class="bg-white/15 backdrop-blur-sm border border-white/20 rounded-2xl p-3 text-center">
+                            <div class="text-xs text-amber-200">ผ่านด่าน</div>
+                            <div class="text-xl sm:text-2xl font-bold mt-0.5"><span id="stat-completed">0</span><span class="text-sm text-amber-200">/5</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Row: Phrasebook + Reset -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <h2 class="text-lg sm:text-xl font-bold text-charcoal flex items-center gap-2">
+                    <span>🗺️</span> เลือกด่านสถานการณ์ (5 ด่าน)
+                </h2>
+                <div class="flex items-center gap-2.5">
+                    <button onclick="openPhrasebook()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-semibold text-sm transition-colors flex items-center justify-center gap-2 shadow-xs">
+                        <span>📖</span> คลังประโยคเอาตัวรอด
+                    </button>
+                    <button onclick="openResetModal()" title="รีเซ็ตความคืบหน้า" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-red-50 text-gray-500 hover:text-vermilion border border-gray-200 text-sm font-medium transition-colors">
+                        🔄 รีเซ็ต
+                    </button>
+                </div>
+            </div>
+
+            <!-- 5 Scenario Cards Grid -->
+            <div id="scenario-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 2: ROLEPLAY GAMEPLAY ==================== -->
+        <section id="view-play" class="hidden-view max-w-3xl mx-auto space-y-5 animate-fade-in">
+
+            <!-- Gameplay HUD -->
+            <div class="bg-white rounded-2xl p-3.5 sm:p-4 shadow-sm border border-amber-200/80 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div id="play-hearts" class="text-lg tracking-wider" title="พลังชีวิต">❤️❤️❤️</div>
+                    <div class="text-xs sm:text-sm font-semibold text-gray-600 bg-creamDark px-3 py-1 rounded-full">
+                        บทสนทนา <span id="play-turn-num" class="text-vermilion font-bold">1</span> / <span id="play-turn-total">5</span>
+                    </div>
+                </div>
+
+                <!-- Learner Assist Toggles -->
+                <div class="flex items-center gap-3 text-xs sm:text-sm">
+                    <label class="flex items-center gap-1.5 cursor-pointer select-none font-medium text-gray-700">
+                        <input type="checkbox" id="toggle-pinyin" checked onchange="renderTurn()" class="accent-vermilion w-4 h-4 rounded">
+                        <span>พินอิน</span>
+                    </label>
+                    <label class="flex items-center gap-1.5 cursor-pointer select-none font-medium text-gray-700">
+                        <input type="checkbox" id="toggle-npc-thai" checked onchange="renderTurn()" class="accent-vermilion w-4 h-4 rounded">
+                        <span>คำแปล NPC</span>
+                    </label>
+                </div>
+
+                <!-- Session Coins & Streak -->
+                <div class="flex items-center gap-2 relative">
+                    <span id="play-streak-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold">
+                        🔥 2x
+                    </span>
+                    <div class="font-bold text-amber-700 text-sm bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">
+                        🪙 <span id="play-coins">0</span>¥
+                    </div>
+                    <div id="coin-pop-container" class="absolute -top-6 right-0 pointer-events-none"></div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-amber-100 h-2 rounded-full overflow-hidden">
+                <div id="play-progress-bar" class="bg-gradient-to-r from-amberLantern to-vermilion h-full rounded-full transition-all duration-300" style="width: 20%"></div>
+            </div>
+
+            <!-- Visual Stage: NPC + Speech Bubble -->
+            <div id="npc-stage" class="rounded-3xl p-5 sm:p-6 border-2 border-amber-200/80 shadow-md bg-gradient-to-b from-amber-50/70 to-creamDark/60">
+                <div class="flex items-center justify-between mb-3">
+                    <span id="stage-scenario-title" class="text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full bg-white/90 text-vermilion border border-amber-200">
+                        🍜 ร้านก๋วยเตี๋ยว
+                    </span>
+                    <span id="stage-npc-name" class="text-xs font-semibold text-gray-600">
+                        คุณป้าร้านก๋วยเตี๋ยว
+                    </span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-5">
+                    <!-- Dynamic SVG Avatar -->
+                    <div id="npc-avatar-box" class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-2xl bg-white border-2 border-amber-200 shadow-sm flex items-center justify-center p-2 animate-gentle-bounce">
+                        <!-- Inline SVG injected by JS -->
+                    </div>
+
+                    <!-- NPC Speech Bubble -->
+                    <div class="relative flex-1 w-full bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-amber-100 bubble-arrow">
+                        <div id="npc-hanzi" class="text-xl sm:text-2xl font-cn font-bold text-charcoal leading-snug">
+                            欢迎光临！请问要吃点什么？
+                        </div>
+                        <div id="npc-pinyin" class="text-sm sm:text-base text-amber-700 font-medium mt-1">
+                            Huānyíng guānglín! Qǐngwèn yào chī diǎn shénme?
+                        </div>
+                        <div id="npc-thai" class="text-sm text-gray-600 mt-1.5 pt-1.5 border-t border-amber-100">
+                            ยินดีต้อนรับค่ะ! รับอะไรดีคะ?
+                        </div>
+
+                        <!-- NPC Audio Controls -->
+                        <div class="flex flex-wrap items-center gap-2 mt-3">
+                            <button onclick="speakNpc(0.95)" class="px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-vermilion border border-red-200 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                                <span>🔊</span> ฟังซ้ำ
+                            </button>
+                            <button onclick="speakNpc(0.7)" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                                <span>🐢</span> ฟังช้าๆ 0.7x
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mission Card -->
+            <div class="bg-amber-50 border-l-4 border-amberLantern rounded-r-2xl p-3.5 sm:p-4 shadow-xs flex items-start gap-3">
+                <span class="text-xl shrink-0">🎯</span>
+                <div>
+                    <div class="text-xs font-bold text-amber-800 uppercase">เป้าหมายของคุณ</div>
+                    <div id="play-mission-text" class="text-sm sm:text-base font-semibold text-charcoal mt-0.5">
+                        ทักทายและขอดูเมนูอาหาร
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Area: Choice Mode -->
+            <div id="interaction-choice" class="space-y-2.5">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Interactive Area: Sentence Builder Mode -->
+            <div id="interaction-builder" class="hidden space-y-4 bg-white rounded-2xl p-4 sm:p-5 border-2 border-amber-200 shadow-sm">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-vermilion bg-red-50 px-2.5 py-1 rounded-full">🧩 เรียงประโยคภาษาจีน</span>
+                    <button onclick="resetBuilder()" class="text-xs font-semibold text-gray-500 hover:text-vermilion transition-colors">
+                        ↺ ล้างคำตอบ
+                    </button>
+                </div>
+
+                <!-- Answer Drop Zone -->
+                <div id="builder-answer-zone" class="min-h-[68px] p-3 rounded-xl bg-cream border-2 border-dashed border-amber-300 flex flex-wrap items-center gap-2">
+                    <span class="text-xs text-gray-400">แตะคำศัพท์ด้านล่างเพื่อเรียงเป็นประโยค...</span>
+                </div>
+
+                <!-- Word Tiles Bank -->
+                <div id="builder-bank" class="flex flex-wrap gap-2">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Check Answer Button -->
+                <button id="btn-check-builder" onclick="checkBuilderAnswer()" disabled class="w-full py-3 rounded-xl bg-vermilion disabled:bg-gray-300 hover:bg-vermilionDark text-white font-semibold shadow-sm transition-colors">
+                    ตรวจคำตอบ
+                </button>
+            </div>
+
+            <!-- Instant Educational Feedback Box -->
+            <div id="feedback-box" class="hidden rounded-2xl p-4 sm:p-5 border-2 shadow-sm space-y-3 animate-fade-in">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-start gap-2.5">
+                        <span id="feedback-icon" class="text-2xl">✅</span>
+                        <div>
+                            <h4 id="feedback-title" class="font-bold text-base">ถูกต้อง!</h4>
+                            <p id="feedback-desc" class="text-sm text-gray-700 mt-0.5"></p>
+                        </div>
+                    </div>
+                    <button id="feedback-speak-btn" class="shrink-0 px-3 py-1.5 rounded-xl bg-white border border-gray-200 hover:bg-amber-50 text-xs font-semibold text-charcoal flex items-center gap-1">
+                        <span>🔊</span> ฟังประโยคนี้
+                    </button>
+                </div>
+
+                <!-- Vocabulary Breakdown -->
+                <div id="feedback-vocab" class="hidden pt-2 border-t border-black/10">
+                    <div class="text-xs font-bold text-gray-600 mb-1.5">💡 คำศัพท์สำคัญในประโยคนี้:</div>
+                    <div id="feedback-vocab-list" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Next / Retry Button -->
+                <div class="flex justify-end pt-1">
+                    <button id="btn-feedback-action" onclick="nextTurn()" class="px-6 py-2.5 rounded-xl bg-jade hover:bg-emerald-600 text-white font-semibold text-sm shadow-sm transition-colors">
+                        ไปต่อ →
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ==================== VIEW 3: SCENARIO SUMMARY ==================== -->
+        <section id="view-summary" class="hidden-view max-w-2xl mx-auto space-y-6 animate-fade-in">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-amber-200 text-center space-y-5">
+                <div id="summary-stars" class="text-5xl tracking-widest">⭐⭐⭐</div>
+                <div>
+                    <h2 id="summary-title" class="text-2xl sm:text-3xl font-bold text-vermilion">ผ่านด่านสำเร็จ!</h2>
+                    <p id="summary-subtitle" class="text-sm text-gray-600 mt-1">คุณสื่อสารในร้านก๋วยเตี๋ยวได้อย่างคล่องแคล่ว</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 max-w-sm mx-auto">
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5">
+                        <div class="text-xs text-amber-800">เหรียญที่ได้</div>
+                        <div class="text-2xl font-bold text-amber-700 mt-0.5">+<span id="summary-coins">100</span>¥</div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+                        <div class="text-xs text-emerald-800">ความแม่นยำ</div>
+                        <div class="text-2xl font-bold text-jade mt-0.5"><span id="summary-acc">100</span>%</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button id="btn-replay-stage" class="flex-1 py-3 rounded-xl bg-vermilion hover:bg-vermilionDark text-white font-semibold shadow-sm transition-colors">
+                        🔄 เล่นด่านนี้อีกครั้ง
+                    </button>
+                    <button onclick="navigate('home')" class="flex-1 py-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-semibold transition-colors">
+                        🗺️ กลับหน้าเลือกด่าน
+                    </button>
+                </div>
+            </div>
+
+            <!-- Key Sentences Recap -->
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border border-amber-200 space-y-4">
+                <h3 class="font-bold text-charcoal text-lg flex items-center gap-2">
+                    <span>📌</span> ประโยคสำคัญที่ได้เรียนรู้ในด่านนี้
+                </h3>
+                <div id="summary-recap-list" class="divide-y divide-amber-100">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 4: PHRASEBOOK ==================== -->
+        <section id="view-phrasebook" class="hidden-view space-y-5 animate-fade-in">
+            <div class="bg-white rounded-2xl p-5 border border-amber-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-vermilion flex items-center gap-2">
+                        <span>📖</span> คลังประโยคเอาตัวรอด (Phrasebook)
+                    </h2>
+                    <p class="text-xs text-gray-500 mt-0.5">รวมประโยคภาษาจีนใช้จริงจากทั้ง 5 ด่าน แตะปุ่มลำโพงเพื่อฟังเสียงได้ทันที</p>
+                </div>
+                <input type="text" id="phrase-search" oninput="renderPhrasebook()" placeholder="🔍 ค้นหาคำจีน, พินอิน, หรือภาษาไทย..." class="px-4 py-2.5 rounded-xl border border-amber-200 bg-cream focus:outline-none focus:ring-2 focus:ring-vermilion/40 text-sm w-full sm:w-72">
+            </div>
+
+            <!-- Filter Pills -->
+            <div id="phrase-filters" class="flex flex-wrap gap-2"></div>
+
+            <!-- Phrase Cards -->
+            <div id="phrase-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-5 text-center text-xs text-gray-500 border-t border-amber-200/70 mt-auto">
+        ตะลุยชีวิตประจำวันในจีน (Ni Hao! Daily Life) • เรียนรู้ภาษาจีนที่ใช้ได้จริงในทุกวัน
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ==========================================
+        // 1. SCENARIO & DIALOGUE DATA (5 Scenarios x 5 Turns)
+        // ==========================================
+        const SCENARIOS = [
+            {
+                id: 'noodle_shop',
+                title: 'ร้านก๋วยเตี๋ยวและอาหารตามสั่ง',
+                cnTitle: '点餐',
+                subtitle: 'สั่งบะหมี่เนื้อ ไม่ใส่เผ็ด ขอน้ำ และเช็กบิล',
+                difficulty: 'ระดับเริ่มต้น',
+                diffColor: 'bg-emerald-100 text-emerald-800',
+                icon: '🍜',
+                npcName: 'คุณป้าร้านก๋วยเตี๋ยว',
+                avatarType: 'auntie',
+                turns: [
+                    {
+                        type: 'choice',
+                        npcHanzi: '欢迎光临！请问您要吃点什么？',
+                        npcPinyin: 'Huānyíng guānglín! Qǐngwèn nín yào chī diǎn shénme?',
+                        npcThai: 'ยินดีต้อนรับค่ะ! ไม่ทราบว่าจะรับอะไรดีคะ?',
+                        mission: 'ทักทายคุณป้าและขอดูเมนูอาหาร',
+                        correctHanzi: '你好，请给我菜单。',
+                        correctPinyin: 'Nǐ hǎo, qǐng gěi wǒ càidān.',
+                        correctThai: 'สวัสดีครับ/ค่ะ ขอเมนูให้ผม/ฉันหน่อย',
+                        vocab: [
+                            { hz: '请给我', py: 'qǐng gěi wǒ', th: 'กรุณาให้ฉัน' },
+                            { hz: '菜单', py: 'càidān', th: 'เมนูอาหาร' }
+                        ],
+                        options: [
+                            { hz: '你好，请给我菜单。', py: 'Nǐ hǎo, qǐng gěi wǒ càidān.', th: 'สวัสดี ขอเมนูหน่อย', correct: true },
+                            { hz: '再见，谢谢你。', py: 'Zàijiàn, xièxie nǐ.', th: 'ลาก่อน ขอบคุณนะ', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ลาก่อน ขอบคุณนะ" ใช้ตอนออกจากร้าน' },
+                            { hz: '请问，洗手间在哪里？', py: 'Qǐngwèn, xǐshǒujiān zài nǎlǐ?', th: 'ขอโทษนะ ห้องน้ำอยู่ที่ไหน?', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ขอถามหน่อย ห้องน้ำอยู่ที่ไหน?"' }
+                        ]
+                    },
+                    {
+                        type: 'builder',
+                        npcHanzi: '给您菜单。我们的牛肉面和炒饭都很有名！',
+                        npcPinyin: 'Gěi nín càidān. Wǒmen de niúròumiàn hé chǎofàn dōu hěn yǒumíng!',
+                        npcThai: 'นี่เมนูค่ะ บะหมี่เนื้อกับข้าวผัดของร้านเราดังมากเลยนะ!',
+                        mission: 'เรียงประโยคเพื่อสั่ง "ฉันเอาบะหมี่เนื้อหนึ่งชาม"',
+                        correctHanzi: '我要一碗牛肉面。',
+                        correctPinyin: 'Wǒ yào yī wǎn niúròumiàn.',
+                        correctThai: 'ฉันเอาบะหมี่เนื้อหนึ่งชาม',
+                        tiles: [
+                            { hz: '我要', py: 'wǒ yào' },
+                            { hz: '一碗', py: 'yī wǎn' },
+                            { hz: '牛肉面。', py: 'niúròumiàn.' }
+                        ],
+                        vocab: [
+                            { hz: '我要', py: 'wǒ yào', th: 'ฉันเอา / ฉันต้องการ' },
+                            { hz: '一碗', py: 'yī wǎn', th: 'หนึ่งชาม' },
+                            { hz: '牛肉面', py: 'niúròumiàn', th: 'บะหมี่เนื้อ' }
+                        ]
+                    },
+                    {
+                        type: 'choice',
+                        npcHanzi: '好的，一碗牛肉面。请问要放辣吗？',
+                        npcPinyin: 'Hǎo de, yī wǎn niúròumiàn. Qǐngwèn yào fàng là ma?',
+                        npcThai: 'ได้ค่ะ บะหมี่เนื้อ 1 ชาม ไม่ทราบว่าใส่เผ็ดไหมคะ?',
+                        mission: 'บอกคุณป้าว่า "ไม่เผ็ด ขอบคุณ"',
+                        correctHanzi: '不要辣，谢谢。',
+                        correctPinyin: 'Bú yào là, xièxie.',
+                        correctThai: 'ไม่เอาเผ็ด ขอบคุณครับ/ค่ะ',
+                        vocab: [
+                            { hz: '不要', py: 'bú yào', th: 'ไม่เอา' },
+                            { hz: '辣', py: 'là', th: 'เผ็ด' }
+                        ],
+                        options: [
+                            { hz: '不要辣，谢谢。', py: 'Bú yào là, xièxie.', th: 'ไม่เอาเผ็ด ขอบคุณ', correct: true },
+                            { hz: '我要特辣！', py: 'Wǒ yào tè là!', th: 'ฉันเอาเผ็ดมาก!', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ฉันเอาเผ็ดมาก!" (特辣 = เผ็ดพิเศษ)' },
+                            { hz: '微辣，谢谢。', py: 'Wēilà, xièxie.', th: 'เผ็ดน้อย ขอบคุณ', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "เผ็ดน้อย ขอบคุณ" แต่เป้าหมายคือไม่เผ็ดเลย' }
+                        ]
+                    },
+                    {
+                        type: 'choice',
+                        npcHanzi: '没问题！请问还需要喝点什么吗？',
+                        npcPinyin: 'Méi wèntí! Qǐngwèn hái xūyào hē diǎn shénme ma?',
+                        npcThai: 'ไม่มีปัญหาค่ะ! ไม่ทราบว่าต้องการดื่มอะไรเพิ่มไหมคะ?',
+                        mission: 'สั่งน้ำเปล่า 1 ขวด',
+                        correctHanzi: '请给我一瓶水。',
+                        correctPinyin: 'Qǐng gěi wǒ yī píng shuǐ.',
+                        correctThai: 'ขอน้ำหนึ่งขวดครับ/ค่ะ',
+                        vocab: [
+                            { hz: '一瓶', py: 'yī píng', th: 'หนึ่งขวด' },
+                            { hz: '水', py: 'shuǐ', th: 'น้ำเปล่า' }
+                        ],
+                        options: [
+                            { hz: '请给我一瓶水。', py: 'Qǐng gěi wǒ yī píng shuǐ.', th: 'ขอน้ำหนึ่งขวด', correct: true },
+                            { hz: '我要一碗米饭。', py: 'Wǒ yào yī wǎn mǐfàn.', th: 'ฉันเอาข้าวสวยหนึ่งถ้วย', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ฉันเอาข้าวสวยหนึ่งถ้วย" ไม่ใช่น้ำดื่ม' },
+                            { hz: '太贵了。', py: 'Tài guì le.', th: 'แพงเกินไปแล้ว', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "แพงเกินไปแล้ว"' }
+                        ]
+                    },
+                    {
+                        type: 'builder',
+                        npcHanzi: '您的牛肉面和水来了，请慢用！（กินอิ่มแล้ว...）',
+                        npcPinyin: 'Nín de niúròumiàn hé shuǐ lái le, qǐng màn yòng!',
+                        npcThai: 'บะหมี่เนื้อกับน้ำมาแล้วค่ะ ทานให้อร่อยนะคะ! (หลังทานอิ่มแล้ว...)',
+                        mission: 'เรียงประโยคเรียกเถ้าแก่เพื่อ "เก็บเงิน / เช็กบิล"',
+                        correctHanzi: '老板，买单！',
+                        correctPinyin: 'Lǎobǎn, mǎidān!',
+                        correctThai: 'เถ้าแก่ เก็บเงินด้วย!',
+                        tiles: [
+                            { hz: '老板，', py: 'lǎobǎn,' },
+                            { hz: '买单！', py: 'mǎidān!' }
+                        ],
+                        vocab: [
+                            { hz: '老板', py: 'lǎobǎn', th: 'เถ้าแก่ / เจ้าของร้าน' },
+                            { hz: '买单', py: 'mǎidān', th: 'เก็บเงิน / เช็กบิล' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'bubble_tea',
+                title: 'ร้านชานมไข่มุก',
+                cnTitle: '买奶茶',
+                subtitle: 'สั่งชานมไข่มุก เลือกขนาดแก้ว ความหวาน น้ำแข็ง และสแกนจ่าย',
+                difficulty: 'ระดับเริ่มต้น',
+                diffColor: 'bg-emerald-100 text-emerald-800',
+                icon: '🧋',
+                npcName: 'พนักงานร้านชานม',
+                avatarType: 'barista',
+                turns: [
+                    {
+                        type: 'choice',
+                        npcHanzi: '你好！请问今天想喝点什么？',
+                        npcPinyin: 'Nǐ hǎo! Qǐngwèn jīntiān xiǎng hē diǎn shénme?',
+                        npcThai: 'สวัสดีค่ะ! วันนี้อยากดื่มอะไรดีคะ?',
+                        mission: 'สั่ง "ชานมไข่มุก 1 แก้ว"',
+                        correctHanzi: '我要一杯珍珠奶茶。',
+                        correctPinyin: 'Wǒ yào yī bēi zhēnzhū nǎichá.',
+                        correctThai: 'ฉันเอาชานมไข่มุกหนึ่งแก้ว',
+                        vocab: [
+                            { hz: '一杯', py: 'yī bēi', th: 'หนึ่งแก้ว' },
+                            { hz: '珍珠奶茶', py: 'zhēnzhū nǎichá', th: 'ชานมไข่มุก' }
+                        ],
+                        options: [
+                            { hz: '我要一杯珍珠奶茶。', py: 'Wǒ yào yī bēi zhēnzhū nǎichá.', th: 'ฉันเอาชานมไข่มุกหนึ่งแก้ว', correct: true },
+                            { hz: '我要一盘炒饭。', py: 'Wǒ yào yī pán chǎofàn.', th: 'ฉันเอาข้าวผัดหนึ่งจาน', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ฉันเอาข้าวผัดหนึ่งจาน" นี่ร้านชานมนะ!' },
+                            { hz: '多少钱一斤？', py: 'Duōshao qián yī jīn?', th: 'ชั่งละกี่บาท?', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ชั่งละเท่าไหร่?" ใช้ซื้อผลไม้ตามตลาด' }
+                        ]
+                    },
+                    {
+                        type: 'choice',
+                        npcHanzi: '好的，请问要中杯还是大杯？',
+                        npcPinyin: 'Hǎo de, qǐngwèn yào zhōngbēi háishì dàbēi?',
+                        npcThai: 'ได้ค่ะ ไม่ทราบว่าจะรับแก้วกลางหรือแก้วใหญ่ดีคะ?',
+                        mission: 'เลือก "แก้วใหญ่"',
+                        correctHanzi: '我要大杯的。',
+                        correctPinyin: 'Wǒ yào dàbēi de.',
+                        correctThai: 'ฉันเอาแก้วใหญ่',
+                        vocab: [
+                            { hz: '大杯', py: 'dàbēi', th: 'แก้วใหญ่' },
+                            { hz: '中杯', py: 'zhōngbēi', th: 'แก้วกลาง' }
+                        ],
+                        options: [
+                            { hz: '我要大杯的。', py: 'Wǒ yào dàbēi de.', th: 'ฉันเอาแก้วใหญ่', correct: true },
+                            { hz: '我要中杯的。', py: 'Wǒ yào zhōngbēi de.', th: 'ฉันเอาแก้วกลาง', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ฉันเอาแก้วกลาง" (中杯)' },
+                            { hz: '不要杯子。', py: 'Bú yào bēizi.', th: 'ไม่เอาแก้ว', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ไม่เอาแก้ว" แล้วจะใส่ชานมยังไงล่ะ!' }
+                        ]
+                    },
+                    {
+                        type: 'builder',
+                        npcHanzi: '甜度和冰块要怎么选呢？',
+                        npcPinyin: 'Tiándù hé bīngkuài yào zěnme xuǎn ne?',
+                        npcThai: 'ความหวานกับน้ำแข็งจะเลือกแบบไหนดีคะ?',
+                        mission: 'เรียงประโยคสั่ง "หวานครึ่งหนึ่ง (50%) น้ำแข็งน้อย"',
+                        correctHanzi: '半糖，少冰。',
+                        correctPinyin: 'Bàntáng, shǎobīng.',
+                        correctThai: 'หวานครึ่งหนึ่ง น้ำแข็งน้อย',
+                        tiles: [
+                            { hz: '半糖，', py: 'bàntáng,' },
+                            { hz: '少冰。', py: 'shǎobīng.' }
+                        ],
+                        vocab: [
+                            { hz: '半糖', py: 'bàntáng', th: 'หวานครึ่งหนึ่ง (50%)' },
+                            { hz: '少冰', py: 'shǎobīng', th: 'น้ำแข็งน้อย' }
+                        ]
+                    },
+                    {
+                        type: 'choice',
+                        npcHanzi: '大杯珍珠奶茶，半糖少冰，一共十八块。',
+                        npcPinyin: 'Dàbēi zhēnzhū nǎichá, bàntáng shǎobīng, yīgòng shíbā kuài.',
+                        npcThai: 'ชานมไข่มุกแก้วใหญ่ หวานครึ่ง น้ำแข็งน้อย ทั้งหมด 18 หยวนค่ะ',
+                        mission: 'ถามพนักงานว่า "สแกนจ่าย (QR Code) ได้ไหม?"',
+                        correctHanzi: '可以扫码支付吗？',
+                        correctPinyin: 'Kěyǐ sǎomǎ zhīfù ma?',
+                        correctThai: 'สามารถสแกนจ่ายได้ไหม?',
+                        vocab: [
+                            { hz: '可以', py: 'kěyǐ', th: 'สามารถ / ได้ไหม' },
+                            { hz: '扫码', py: 'sǎomǎ', th: 'สแกนคิวอาร์โค้ด' },
+                            { hz: '支付', py: 'zhīfù', th: 'ชำระเงิน' }
+                        ],
+                        options: [
+                            { hz: '可以扫码支付吗？', py: 'Kěyǐ sǎomǎ zhīfù ma?', th: 'สแกนจ่ายได้ไหม?', correct: true },
+                            { hz: '可以加热一下吗？', py: 'Kěyǐ jiārè yīxià ma?', th: 'ช่วยอุ่นร้อนให้หน่อยได้ไหม?', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ช่วยอุ่นร้อนให้หน่อยได้ไหม?"' },
+                            { hz: '可以尝一下吗？', py: 'Kěyǐ cháng yīxià ma?', th: 'ขอชิมหน่อยได้ไหม?', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ขอชิมหน่อยได้ไหม?"' }
+                        ]
+                    },
+                    {
+                        type: 'choice',
+                        npcHanzi: '当然可以！您的奶茶好了，请拿好。',
+                        npcPinyin: 'Dāngrán kěyǐ! Nín de nǎichá hǎo le, qǐng ná hǎo.',
+                        npcThai: 'ได้แน่นอนค่ะ! ชานมของคุณเสร็จแล้ว เชิญรับได้เลยค่ะ',
+                        mission: 'กล่าวขอบคุณและลาก่อนอย่างสุภาพ',
+                        correctHanzi: '谢谢，再见！',
+                        correctPinyin: 'Xièxie, zàijiàn!',
+                        correctThai: 'ขอบคุณครับ/ค่ะ ลาก่อน!',
+                        vocab: [
+                            { hz: '谢谢', py: 'xièxie', th: 'ขอบคุณ' },
+                            { hz: '再见', py: 'zàijiàn', th: 'ลาก่อน' }
+                        ],
+                        options: [
+                            { hz: '谢谢，再见！', py: 'Xièxie, zàijiàn!', th: 'ขอบคุณ ลาก่อน!', correct: true },
+                            { hz: '对不起！', py: 'Duìbuqǐ!', th: 'ขอโทษ!', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ขอโทษ"' },
+                            { hz: '不客气！', py: 'Bú kèqi!', th: 'ด้วยความยินดี!', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ไม่เป็นไร / ด้วยความยินดี" ใช้ตอบกลับเมื่อมีคนขอบคุณเรา' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'fruit_market',
+                title: 'ตลาดนัดและซื้อผลไม้',
+                cnTitle: '买水果与砍价',
+                subtitle: 'ถามราคาต่อชั่ง ขอชิม ต่อรองราคา และซื้อผลไม้สด',
+                difficulty: 'ระดับกลาง',
+                diffColor: 'bg-amber-100 text-amber-800',
+                icon: '🍓',
+                npcName: 'พ่อค้าแผงผลไม้',
+                avatarType: 'vendor',
+                turns: [
+                    {
+                        type: 'choice',
+                        npcHanzi: '来看看！今天的新鲜苹果和草莓都很甜！',
+                        npcPinyin: 'Lái kànkan! Jīntiān de xīnxiān píngguǒ hé cǎoméi dōu hěn tián!',
+                        npcThai: 'มาดูก่อนได้ครับ! แอปเปิลกับสตรอว์เบอร์รีสดวันนี้หวานมากเลย!',
+                        mission: 'ถามพ่อค้าว่า "แอปเปิลราคาชั่งละเท่าไหร่?" (1 ชั่ง = 500 กรัม)',
+                        correctHanzi: '苹果多少钱一斤？',
+                        correctPinyin: 'Píngguǒ duōshao qián yī jīn?',
+                        correctThai: 'แอปเปิลราคาชั่งละเท่าไหร่?',
+                        vocab: [
+                            { hz: '苹果', py: 'píngguǒ', th: 'แอปเปิล' },
+                            { hz: '多少钱', py: 'duōshao qián', th: 'ราคาเท่าไหร่' },
+                            { hz: '一斤', py: 'yī jīn', th: 'หนึ่งชั่ง (500 กรัม)' }
+                        ],
+                        options: [
+                            { hz: '苹果多少钱一斤？', py: 'Píngguǒ duōshao qián yī jīn?', th: 'แอปเปิลชั่งละเท่าไหร่?', correct: true },
+                            { hz: '草莓在哪里？', py: 'Cǎoméi zài nǎlǐ?', th: 'สตรอว์เบอร์รีอยู่ที่ไหน?', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "สตรอว์เบอร์รีอยู่ที่ไหน?"' },
+                            { hz: '我要一杯苹果汁。', py: 'Wǒ yào yī bēi píngguǒzhī.', th: 'ฉันเอาน้ำแอปเปิลหนึ่งแก้ว', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ฉันเอาน้ำแอปเปิลหนึ่งแก้ว"' }
+                        ]
+                    },
+                    {
+                        type: 'choice',
+                        npcHanzi: '这种红苹果十块钱一斤，特别甜！',
+                        npcPinyin: 'Zhè zhǒng hóng píngguǒ shí kuài qián yī jīn, tèbié tián!',
+                        npcThai: 'แอปเปิลแดงพันธุ์นี้ชั่งละ 10 หยวนครับ หวานเป็นพิเศษเลย!',
+                        mission: 'ขอชิมดูหน่อยว่าหวานจริงไหม',
+                        correctHanzi: '我可以尝一下吗？',
+                        correctPinyin: 'Wǒ kěyǐ cháng yīxià ma?',
+                        correctThai: 'ฉันขอชิมหน่อยได้ไหม?',
+                        vocab: [
+                            { hz: '尝一下', py: 'cháng yīxià', th: 'ลองชิมดูหน่อย' }
+                        ],
+                        options: [
+                            { hz: '我可以尝一下吗？', py: 'Wǒ kěyǐ cháng yīxià ma?', th: 'ฉันขอชิมหน่อยได้ไหม?', correct: true },
+                            { hz: '我可以坐这里吗？', py: 'Wǒ kěyǐ zuò zhèlǐ ma?', th: 'ฉันขอนั่งตรงนี้ได้ไหม?', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ฉันขอนั่งตรงนี้ได้ไหม?"' },
+                            { hz: '我不喜欢苹果。', py: 'Wǒ bù xǐhuan píngguǒ.', th: 'ฉันไม่ชอบแอปเปิล', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ฉันไม่ชอบแอปเปิล"' }
+                        ]
+                    },
+                    {
+                        type: 'builder',
+                        npcHanzi: '没问题，尝尝吧！怎么样，是不是很甜？',
+                        npcPinyin: 'Méi wèntí, chángchang ba! Zěnmeyàng, shì bú shì hěn tián?',
+                        npcThai: 'ไม่มีปัญหา ชิมเลยครับ! เป็นไงบ้าง หวานมากใช่ไหมล่ะ?',
+                        mission: 'เรียงประโยคต่อราคา: "แพงเกินไปแล้ว ลดหน่อยนะ"',
+                        correctHanzi: '太贵了，便宜一点吧。',
+                        correctPinyin: 'Tài guì le, piányi yīdiǎn ba.',
+                        correctThai: 'แพงเกินไปแล้ว ถูกกว่านี้หน่อยนะ',
+                        tiles: [
+                            { hz: '太贵了，', py: 'tài guì le,' },
+                            { hz: '便宜', py: 'piányi' },
+                            { hz: '一点吧。', py: 'yīdiǎn ba.' }
+                        ],
+                        vocab: [
+                            { hz: '太贵了', py: 'tài guì le', th: 'แพงเกินไปแล้ว' },
+                            { hz: '便宜一点', py: 'piányi yīdiǎn', th: 'ถูกกว่านี้หน่อย / ลดราคาหน่อย' }
+                        ]
+                    },
+                    {
+                        type: 'choice',
+                        npcHanzi: '好吧好吧，算你八块钱一斤！你要买多少？',
+                        npcPinyin: 'Hǎo ba hǎo ba, suàn nǐ bā kuài qián yī jīn! Nǐ yào mǎi duōshao?',
+                        npcThai: 'เอาล่ะๆ คิดให้คุณชั่งละ 8 หยวนเลย! จะซื้อเท่าไหร่ดีครับ?',
+                        mission: 'ตกลงซื้อแอปเปิล 2 ชั่ง (1 กิโลกรัม)',
+                        correctHanzi: '好，我要两斤。',
+                        correctPinyin: 'Hǎo, wǒ yào liǎng jīn.',
+                        correctThai: 'ตกลง ฉันเอาสองชั่ง',
+                        vocab: [
+                            { hz: '两斤', py: 'liǎng jīn', th: 'สองชั่ง (1 กิโลกรัม)' }
+                        ],
+                        options: [
+                            { hz: '好，我要两斤。', py: 'Hǎo, wǒ yào liǎng jīn.', th: 'ตกลง ฉันเอาสองชั่ง', correct: true },
+                            { hz: '好，我要两杯。', py: 'Hǎo, wǒ yào liǎng bēi.', th: 'ตกลง ฉันเอาสองแก้ว', correct: false, wrongExplain: 'คำลักษณนาม 杯 (bēi) ใช้กับแก้วน้ำ ไม่ใช่ผลไม้เป็นชั่ง' },
+                            { hz: '我不要了。', py: 'Wǒ bú yào le.', th: 'ฉันไม่เอาแล้ว', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ฉันไม่เอาแล้ว"' }
+                        ]
+                    },
+                    {
+                        type: 'choice',
+                        npcHanzi: '两斤一共十六块，这是找您的四块钱。',
+                        npcPinyin: 'Liǎng jīn yīgòng shíliù kuài, zhè shì zhǎo nín de sì kuài qián.',
+                        npcThai: 'สองชั่งทั้งหมด 16 หยวน นี่เงินทอน 4 หยวนของคุณครับ',
+                        mission: 'รับเงินทอนและขอบคุณพ่อค้า',
+                        correctHanzi: '谢谢老板，再见！',
+                        correctPinyin: 'Xièxie lǎobǎn, zàijiàn!',
+                        correctThai: 'ขอบคุณเถ้าแก่ ลาก่อนครับ/ค่ะ!',
+                        vocab: [
+                            { hz: '找钱', py: 'zhǎo qián', th: 'ทอนเงิน' },
+                            { hz: '谢谢老板', py: 'xièxie lǎobǎn', th: 'ขอบคุณเถ้าแก่' }
+                        ],
+                        options: [
+                            { hz: '谢谢老板，再见！', py: 'Xièxie lǎobǎn, zàijiàn!', th: 'ขอบคุณเถ้าแก่ ลาก่อน!', correct: true },
+                            { hz: '请给我菜单。', py: 'Qǐng gěi wǒ càidān.', th: 'ขอเมนูหน่อย', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ขอเมนูหน่อย"' },
+                            { hz: '不要辣。', py: 'Bú yào là.', th: 'ไม่เอาเผ็ด', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ไม่เอาเผ็ด"' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'convenience_store',
+                title: 'ร้านสะดวกซื้อ 24 ชม.',
+                cnTitle: '便利店',
+                subtitle: 'อุ่นข้าวกล่อง รับ/ไม่รับถุงพลาสติก ขอตะเกียบ และจ่ายด้วย WeChat',
+                difficulty: 'ระดับเริ่มต้น',
+                diffColor: 'bg-emerald-100 text-emerald-800',
+                icon: '🏪',
+                npcName: 'พนักงานร้านสะดวกซื้อ',
+                avatarType: 'clerk',
+                turns: [
+                    {
+                        type: 'builder',
+                        npcHanzi: '您好，欢迎光临！这个盒饭需要加热吗？',
+                        npcPinyin: 'Nín hǎo, huānyíng guānglín! Zhège héfàn xūyào jiārè ma?',
+                        npcThai: 'สวัสดีครับ ยินดีต้อนรับ! ข้าวกล่องนี้อุ่นร้อนไหมครับ?',
+                        mission: 'เรียงประโยคบอกพนักงานว่า "กรุณาช่วยฉันอุ่นร้อนหน่อย"',
+                        correctHanzi: '请帮我加热一下。',
+                        correctPinyin: 'Qǐng bāng wǒ jiārè yīxià.',
+                        correctThai: 'กรุณาช่วยฉันอุ่นร้อนหน่อย',
+                        tiles: [
+                            { hz: '请帮我', py: 'qǐng bāng wǒ' },
+                            { hz: '加热', py: 'jiārè' },
+                            { hz: '一下。', py: 'yīxià.' }
+                        ],
+                        vocab: [
+                            { hz: '帮我', py: 'bāng wǒ', th: 'ช่วยฉัน' },
+                            { hz: '加热', py: 'jiārè', th: 'อุ่นร้อน / เวฟ' }
+                        ]
+                    },
+                    {
+                        type: 'choice',
+                        npcHanzi: '好的，马上帮您加热。请问要袋子吗？',
+                        npcPinyin: 'Hǎo de, mǎshàng bāng nín jiārè. Qǐngwèn yào dàizi ma?',
+                        npcThai: 'ได้ครับ เดี๋ยวอุ่นให้เลย รับถุงพลาสติกไหมครับ?',
+                        mission: 'บอกว่า "ไม่รับถุงพลาสติก ขอบคุณ" (ช่วยลดโลกร้อน)',
+                        correctHanzi: '不要袋子，谢谢。',
+                        correctPinyin: 'Bú yào dàizi, xièxie.',
+                        correctThai: 'ไม่เอาถุงพลาสติก ขอบคุณครับ/ค่ะ',
+                        vocab: [
+                            { hz: '袋子', py: 'dàizi', th: 'ถุงพลาสติก / ถุงใส่ของ' }
+                        ],
+                        options: [
+                            { hz: '不要袋子，谢谢。', py: 'Bú yào dàizi, xièxie.', th: 'ไม่เอาถุง ขอบคุณ', correct: true },
+                            { hz: '我要两个袋子。', py: 'Wǒ yào liǎng gè dàizi.', th: 'ฉันเอาถุงสองใบ', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ฉันเอาถุงสองใบ"' },
+                            { hz: '不要冰块。', py: 'Bú yào bīngkuài.', th: 'ไม่เอาน้ำแข็ง', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ไม่เอาน้ำแข็ง"' }
+                        ]
+                    },
+                    {
+                        type: 'choice',
+                        npcHanzi: '一共二十二块五，请问您怎么支付？',
+                        npcPinyin: 'Yīgòng èrshí\'èr kuài wǔ, qǐngwèn nín zěnme zhīfù?',
+                        npcThai: 'ทั้งหมด 22.5 หยวนครับ ไม่ทราบว่าจะชำระเงินด้วยวิธีไหนครับ?',
+                        mission: 'บอกว่า "ฉันจ่ายด้วย WeChat Pay"',
+                        correctHanzi: '我用微信支付。',
+                        correctPinyin: 'Wǒ yòng Wēixìn zhīfù.',
+                        correctThai: 'ฉันใช้ WeChat Pay จ่ายเงิน',
+                        vocab: [
+                            { hz: '用', py: 'yòng', th: 'ใช้' },
+                            { hz: '微信支付', py: 'Wēixìn zhīfù', th: 'WeChat Pay' }
+                        ],
+                        options: [
+                            { hz: '我用微信支付。', py: 'Wǒ yòng Wēixìn zhīfù.', th: 'ฉันใช้ WeChat Pay', correct: true },
+                            { hz: '我没有钱。', py: 'Wǒ méiyǒu qián.', th: 'ฉันไม่มีเงิน', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ฉันไม่มีเงิน" พนักงานตกใจแน่!' },
+                            { hz: '便宜一点吧。', py: 'Piányi yīdiǎn ba.', th: 'ลดราคาหน่อยนะ', correct: false, wrongExplain: 'ร้านสะดวกซื้อต่อราคาไม่ได้นะ!' }
+                        ]
+                    },
+                    {
+                        type: 'choice',
+                        npcHanzi: '滴！支付成功。盒饭热好了，还需要别的吗？',
+                        npcPinyin: 'Dī! Zhīfù chénggōng. Héfàn rè hǎo le, hái xūyào biéde ma?',
+                        npcThai: 'ติ๊ด! ชำระเงินสำเร็จครับ ข้าวกล่องอุ่นเสร็จแล้ว ต้องการอะไรเพิ่มไหมครับ?',
+                        mission: 'ขอตะเกียบ 1 คู่',
+                        correctHanzi: '请给我一双筷子。',
+                        correctPinyin: 'Qǐng gěi wǒ yī shuāng kuàizi.',
+                        correctThai: 'ขอตะเกียบหนึ่งคู่ครับ/ค่ะ',
+                        vocab: [
+                            { hz: '一双', py: 'yī shuāng', th: 'หนึ่งคู่' },
+                            { hz: '筷子', py: 'kuàizi', th: 'ตะเกียบ' }
+                        ],
+                        options: [
+                            { hz: '请给我一双筷子。', py: 'Qǐng gěi wǒ yī shuāng kuàizi.', th: 'ขอตะเกียบหนึ่งคู่', correct: true },
+                            { hz: '请给我一张票。', py: 'Qǐng gěi wǒ yī zhāng piào.', th: 'ขอตั๋วหนึ่งใบ', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ขอตั๋วหนึ่งใบ"' },
+                            { hz: '请帮我买单。', py: 'Qǐng bāng wǒ mǎidān.', th: 'ช่วยเก็บเงินหน่อย', correct: false, wrongExplain: 'เราเพิ่งจ่ายเงินไปแล้วนะ!' }
+                        ]
+                    },
+                    {
+                        type: 'choice',
+                        npcHanzi: '给您筷子，拿好小心烫哦！',
+                        npcPinyin: 'Gěi nín kuàizi, ná hǎo xiǎoxīn tàng o!',
+                        npcThai: 'นี่ตะเกียบครับ ถือดีๆ ระวังร้อนนะครับ!',
+                        mission: 'ขอบคุณพนักงานอย่างเป็นกันเอง',
+                        correctHanzi: '谢谢，辛苦了！',
+                        correctPinyin: 'Xièxie, xīnkǔ le!',
+                        correctThai: 'ขอบคุณครับ/ค่ะ เหนื่อยหน่อยนะ!',
+                        vocab: [
+                            { hz: '辛苦了', py: 'xīnkǔ le', th: 'เหนื่อยหน่อยนะ (คำชมเชยเวลาคนทำงานให้)' }
+                        ],
+                        options: [
+                            { hz: '谢谢，辛苦了！', py: 'Xièxie, xīnkǔ le!', th: 'ขอบคุณ เหนื่อยหน่อยนะ!', correct: true },
+                            { hz: '太贵了！', py: 'Tài guì le!', th: 'แพงเกินไปแล้ว!', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "แพงเกินไปแล้ว!"' },
+                            { hz: '没关系！', py: 'Méi guānxi!', th: 'ไม่เป็นไร!', correct: false, wrongExplain: 'ประโยคนี้ใช้ตอบเมื่อมีคนขอโทษเรา' }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'getting_around',
+                title: 'ถามทางและขึ้นรถไฟฟ้า',
+                cnTitle: '问路与出行',
+                subtitle: 'ถามทางไปรถไฟฟ้า หาห้องน้ำ ซื้อตั๋ว และบอกแท็กซี่ให้จอด',
+                difficulty: 'ระดับท้าทาย',
+                diffColor: 'bg-red-100 text-vermilion',
+                icon: '🚇',
+                npcName: 'คนท้องถิ่น / คนขับแท็กซี่',
+                avatarType: 'driver',
+                turns: [
+                    {
+                        type: 'choice',
+                        npcHanzi: '你好，请问有什么可以帮您的吗？',
+                        npcPinyin: 'Nǐ hǎo, qǐngwèn yǒu shénme kěyǐ bāng nín de ma?',
+                        npcThai: 'สวัสดีครับ มีอะไรให้ผมช่วยไหมครับ?',
+                        mission: 'ถามทางว่า "สถานีรถไฟฟ้าใต้ดินอยู่ที่ไหน?"',
+                        correctHanzi: '请问，地铁站在哪里？',
+                        correctPinyin: 'Qǐngwèn, dìtiězhàn zài nǎlǐ?',
+                        correctThai: 'ขอถามหน่อย สถานีรถไฟฟ้าใต้ดินอยู่ที่ไหน?',
+                        vocab: [
+                            { hz: '地铁站', py: 'dìtiězhàn', th: 'สถานีรถไฟฟ้าใต้ดิน' },
+                            { hz: '在哪里', py: 'zài nǎlǐ', th: 'อยู่ที่ไหน' }
+                        ],
+                        options: [
+                            { hz: '请问，地铁站在哪里？', py: 'Qǐngwèn, dìtiězhàn zài nǎlǐ?', th: 'สถานีรถไฟฟ้าอยู่ที่ไหน?', correct: true },
+                            { hz: '请问，现在几点？', py: 'Qǐngwèn, xiànzài jǐ diǎn?', th: 'ตอนนี้กี่โมงแล้ว?', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ตอนนี้กี่โมงแล้ว?"' },
+                            { hz: '请问，你叫什么名字？', py: 'Qǐngwèn, nǐ jiào shénme míngzi?', th: 'คุณชื่ออะไร?', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "คุณชื่ออะไร?"' }
+                        ]
+                    },
+                    {
+                        type: 'choice',
+                        npcHanzi: '往前走两百米，向右转就看到了。',
+                        npcPinyin: 'Wǎng qián zǒu liǎngbǎi mǐ, xiàng yòu zhuǎn jiù kàndào le.',
+                        npcThai: 'เดินตรงไป 200 เมตร แล้วเลี้ยวขวาก็จะเห็นเลยครับ',
+                        mission: 'ถามเพิ่มอีกนิดว่า "แถวนี้มีห้องน้ำไหม / ห้องน้ำอยู่ที่ไหน?"',
+                        correctHanzi: '请问，洗手间在哪里？',
+                        correctPinyin: 'Qǐngwèn, xǐshǒujiān zài nǎlǐ?',
+                        correctThai: 'ขอถามหน่อย ห้องน้ำอยู่ที่ไหน?',
+                        vocab: [
+                            { hz: '洗手间', py: 'xǐshǒujiān', th: 'ห้องน้ำ' }
+                        ],
+                        options: [
+                            { hz: '请问，洗手间在哪里？', py: 'Qǐngwèn, xǐshǒujiān zài nǎlǐ?', th: 'ห้องน้ำอยู่ที่ไหน?', correct: true },
+                            { hz: '请问，菜单在哪里？', py: 'Qǐngwèn, càidān zài nǎlǐ?', th: 'เมนูอยู่ที่ไหน?', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "เมนูอยู่ที่ไหน?"' },
+                            { hz: '我要一瓶水。', py: 'Wǒ yào yī píng shuǐ.', th: 'ฉันเอาน้ำหนึ่งขวด', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ฉันเอาน้ำหนึ่งขวด"' }
+                        ]
+                    },
+                    {
+                        type: 'builder',
+                        npcHanzi: '（มาถึงเคาน์เตอร์สถานีรถไฟฟ้า）您好，请问要买票吗？',
+                        npcPinyin: 'Nín hǎo, qǐngwèn yào mǎi piào ma?',
+                        npcThai: '(ถึงเคาน์เตอร์รถไฟฟ้า) สวัสดีครับ ต้องการซื้อตั๋วใช่ไหมครับ?',
+                        mission: 'เรียงประโยค "ฉันต้องการซื้อตั๋วหนึ่งใบ"',
+                        correctHanzi: '我要买一张票。',
+                        correctPinyin: 'Wǒ yào mǎi yī zhāng piào.',
+                        correctThai: 'ฉันต้องการซื้อตั๋วหนึ่งใบ',
+                        tiles: [
+                            { hz: '我要', py: 'wǒ yào' },
+                            { hz: '买', py: 'mǎi' },
+                            { hz: '一张票。', py: 'yī zhāng piào.' }
+                        ],
+                        vocab: [
+                            { hz: '买', py: 'mǎi', th: 'ซื้อ' },
+                            { hz: '一张票', py: 'yī zhāng piào', th: 'ตั๋วหนึ่งใบ' }
+                        ]
+                    },
+                    {
+                        type: 'choice',
+                        npcHanzi: '（ต่อแท็กซี่ไปโรงแรม）前面快到了，您要在哪里下车？',
+                        npcPinyin: 'Qiánmiàn kuài dào le, nín yào zài nǎlǐ xiàchē?',
+                        npcThai: '(นั่งแท็กซี่ต่อ) ข้างหน้าใกล้ถึงแล้วครับ คุณจะลงตรงไหนดี?',
+                        mission: 'บอกคนขับแท็กซี่ว่า "จอดตรงนี้เลยครับ/ค่ะ"',
+                        correctHanzi: '师傅，就在这里停。',
+                        correctPinyin: 'Shīfu, jiù zài zhèlǐ tíng.',
+                        correctThai: 'คุณลุงคนขับ จอดตรงนี้เลยครับ/ค่ะ',
+                        vocab: [
+                            { hz: '师傅', py: 'shīfu', th: 'คำเรียกคนขับแท็กซี่/ช่างอย่างสุภาพ' },
+                            { hz: '就在这里停', py: 'jiù zài zhèlǐ tíng', th: 'จอดตรงนี้เลย' }
+                        ],
+                        options: [
+                            { hz: '师傅，就在这里停。', py: 'Shīfu, jiù zài zhèlǐ tíng.', th: 'คุณคนขับ จอดตรงนี้เลย', correct: true },
+                            { hz: '师傅，不要辣。', py: 'Shīfu, bú yào là.', th: 'คุณคนขับ ไม่เอาเผ็ด', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ไม่เอาเผ็ด" คนขับแท็กซี่งงแน่!' },
+                            { hz: '师傅，半糖少冰。', py: 'Shīfu, bàntáng shǎobīng.', th: 'คุณคนขับ หวานครึ่งน้ำแข็งน้อย', correct: false, wrongExplain: 'ประโยคนี้เอาไว้สั่งชานมนะ!' }
+                        ]
+                    },
+                    {
+                        type: 'choice',
+                        npcHanzi: '好嘞，停好了！下车注意安全，别忘了东西。',
+                        npcPinyin: 'Hǎo lei, tíng hǎo le! Xiàchē zhùyì ānquán, bié wàng le dōngxi.',
+                        npcThai: 'ได้ครับ จอดเรียบร้อย! ลงรถระวังความปลอดภัย อย่าลืมของนะครับ',
+                        mission: 'กล่าวขอบคุณคนขับแท็กซี่ก่อนลงรถ',
+                        correctHanzi: '谢谢师傅！',
+                        correctPinyin: 'Xièxie shīfu!',
+                        correctThai: 'ขอบคุณครับ/ค่ะ คุณคนขับ!',
+                        vocab: [
+                            { hz: '谢谢师傅', py: 'xièxie shīfu', th: 'ขอบคุณคุณคนขับ' }
+                        ],
+                        options: [
+                            { hz: '谢谢师傅！', py: 'Xièxie shīfu!', th: 'ขอบคุณคุณคนขับ!', correct: true },
+                            { hz: '对不起！', py: 'Duìbuqǐ!', th: 'ขอโทษ!', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "ขอโทษ"' },
+                            { hz: '太贵了！', py: 'Tài guì le!', th: 'แพงเกินไปแล้ว!', correct: false, wrongExplain: 'ประโยคนี้แปลว่า "แพงเกินไปแล้ว!"' }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 2. INLINE SVG AVATARS (Normal, Happy, Confused)
+        // ==========================================
+        function getNpcAvatarSVG(type, mood = 'normal') {
+            const palette = {
+                auntie:  { bg: '#FEF3C7', shirt: '#D93829', hair: '#374151', acc: '#F59E0B' },
+                barista: { bg: '#D1FAE5', shirt: '#10B981', hair: '#4B5563', acc: '#FFFFFF' },
+                vendor:  { bg: '#FFEDD5', shirt: '#EA580C', hair: '#1F2937', acc: '#FDE047' },
+                clerk:   { bg: '#DBEAFE', shirt: '#2563EB', hair: '#1F2937', acc: '#93C5FD' },
+                driver:  { bg: '#F3E8FF', shirt: '#4B5563', hair: '#111827', acc: '#F59E0B' }
+            }[type] || { bg: '#FEF3C7', shirt: '#D93829', hair: '#374151', acc: '#F59E0B' };
+
+            let eyes = `
+                <circle cx="38" cy="46" r="3.2" fill="#1F2937"/>
+                <circle cx="62" cy="46" r="3.2" fill="#1F2937"/>
+            `;
+            let mouth = `<path d="M43 58 Q50 63 57 58" stroke="#1F2937" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+            let badge = '';
+
+            if (mood === 'happy') {
+                eyes = `
+                    <path d="M33 46 Q38 41 43 46" stroke="#1F2937" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+                    <path d="M57 46 Q62 41 67 46" stroke="#1F2937" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+                `;
+                mouth = `<path d="M41 56 Q50 66 59 56 Z" fill="#D93829"/>`;
+                badge = `<text x="76" y="24" font-size="18">✨</text>`;
+            } else if (mood === 'confused') {
+                eyes = `
+                    <circle cx="38" cy="46" r="3.5" fill="#1F2937"/>
+                    <circle cx="62" cy="44" r="2.8" fill="#1F2937"/>
+                    <path d="M33 38 L43 40" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M57 38 L67 36" stroke="#1F2937" stroke-width="2" stroke-linecap="round"/>
+                `;
+                mouth = `<path d="M44 60 Q50 56 56 60" stroke="#1F2937" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+                badge = `<text x="76" y="25" font-size="18">❓</text>`;
+            }
+
+            return `
+                <svg viewBox="0 0 100 100" class="w-full h-full">
+                    <rect width="100" height="100" rx="18" fill="${palette.bg}"/>
+                    <!-- Shoulders / Uniform -->
+                    <path d="M18 96 C18 75 82 75 82 96 Z" fill="${palette.shirt}"/>
+                    <path d="M42 78 L50 88 L58 78" fill="${palette.acc}" opacity="0.9"/>
+                    <!-- Hair back -->
+                    <circle cx="50" cy="42" r="25" fill="${palette.hair}"/>
+                    <!-- Face -->
+                    <circle cx="50" cy="48" r="22" fill="#FDE6C4"/>
+                    <!-- Cheeks -->
+                    <circle cx="33" cy="54" r="3.5" fill="#FCA5A5" opacity="0.6"/>
+                    <circle cx="67" cy="54" r="3.5" fill="#FCA5A5" opacity="0.6"/>
+                    <!-- Hair bangs / Cap -->
+                    <path d="M28 42 C32 24 68 24 72 42 C64 34 36 34 28 42 Z" fill="${palette.hair}"/>
+                    ${eyes}
+                    ${mouth}
+                    ${badge}
+                </svg>
+            `;
+        }
+
+        // ==========================================
+        // 3. STATE & LOCAL STORAGE
+        // ==========================================
+        const STORAGE_KEY = 'nihao_daily_life_v1';
+        let progress = {
+            coins: 0,
+            stars: {} // { scenarioId: 0..3 }
+        };
+
+        let sfxEnabled = true;
+        let speechWarned = false;
+        let phraseFilter = 'all';
+
+        let playState = {
+            scenario: null,
+            turnIndex: 0,
+            hearts: 3,
+            sessionCoins: 0,
+            streak: 0,
+            correctTurns: 0,
+            turnWrongOnce: false,
+            answered: false,
+            // Builder state
+            builderPool: [],
+            builderSelected: []
+        };
+
+        function loadProgress() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    progress.coins = parsed.coins || 0;
+                    progress.stars = parsed.stars || {};
+                }
+            } catch (e) {}
+            updateHomeHeaderStats();
+        }
+
+        function saveProgress() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+            } catch (e) {}
+            updateHomeHeaderStats();
+        }
+
+        function updateHomeHeaderStats() {
+            const totalStars = Object.values(progress.stars).reduce((a, b) => a + b, 0);
+            const completed = Object.values(progress.stars).filter(s => s > 0).length;
+            document.getElementById('stat-stars').textContent = totalStars;
+            document.getElementById('stat-coins').textContent = progress.coins;
+            document.getElementById('stat-completed').textContent = completed;
+            document.getElementById('header-coins').textContent = progress.coins;
+        }
+
+        // ==========================================
+        // 4. WEB AUDIO API (SFX) & WEB SPEECH API (zh-CN)
+        // ==========================================
+        let audioCtx = null;
+
+        function playSfx(type) {
+            if (!sfxEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) audioCtx = new AC();
+                }
+                if (!audioCtx) return;
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.12);
+                    gain.gain.setValueAtTime(0.16, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                    osc.start(now); osc.stop(now + 0.3);
+                } else if (type === 'wrong') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(155, now + 0.22);
+                    gain.gain.setValueAtTime(0.16, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now); osc.stop(now + 0.25);
+                } else if (type === 'tap') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(420, now);
+                    gain.gain.setValueAtTime(0.07, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+                    osc.start(now); osc.stop(now + 0.07);
+                } else if (type === 'win') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(659.25, now + 0.11);
+                    osc.frequency.setValueAtTime(783.99, now + 0.22);
+                    osc.frequency.setValueAtTime(1046.5, now + 0.33);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+                    osc.start(now); osc.stop(now + 0.65);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSfx() {
+            sfxEnabled = !sfxEnabled;
+            document.getElementById('sfx-icon').textContent = sfxEnabled ? '🔊' : '🔇';
+            document.getElementById('sfx-text').textContent = sfxEnabled ? 'เสียง' : 'ปิดเสียง';
+            if (sfxEnabled) playSfx('tap');
+        }
+
+        function speakChinese(text, rate = 0.95) {
+            if (!('speechSynthesis' in window)) {
+                if (!speechWarned) {
+                    showToast('เบราว์เซอร์นี้ไม่รองรับเสียงอ่านภาษาจีน', 'warning');
+                    speechWarned = true;
+                }
+                return;
+            }
+            try {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'zh-CN';
+                u.rate = rate;
+                const voices = window.speechSynthesis.getVoices();
+                const zh = voices.find(v => v.lang.includes('zh-CN') || v.lang.includes('zh_CN') || v.lang.startsWith('zh'));
+                if (zh) u.voice = zh;
+                window.speechSynthesis.speak(u);
+            } catch (e) {}
+        }
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+        }
+
+        function showToast(msg, type = 'info') {
+            const box = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            const cls = type === 'warning'
+                ? 'bg-amber-100 text-amber-900 border-amber-300'
+                : 'bg-charcoal text-white border-gray-700';
+            el.className = `px-4 py-2.5 rounded-xl border shadow-lg text-xs sm:text-sm font-medium pointer-events-auto transition-all ${cls}`;
+            el.textContent = msg;
+            box.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                setTimeout(() => el.remove(), 300);
+            }, 3000);
+        }
+
+        // ==========================================
+        // 5. NAVIGATION & HOME RENDERING
+        // ==========================================
+        function navigate(view) {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            ['home', 'play', 'summary', 'phrasebook'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.toggle('hidden-view', v !== view);
+            });
+            document.getElementById('btn-home').classList.toggle('hidden', view === 'home');
+            if (view === 'home') {
+                renderScenarioGrid();
+                updateHomeHeaderStats();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderScenarioGrid() {
+            const grid = document.getElementById('scenario-grid');
+            grid.innerHTML = SCENARIOS.map((sc, idx) => {
+                const earned = progress.stars[sc.id] || 0;
+                const starsHtml = '⭐'.repeat(earned) + '<span class="opacity-25">⭐</span>'.repeat(3 - earned);
+                return `
+                    <div class="bg-white rounded-3xl p-5 border-2 border-amber-100 hover:border-vermilion shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <div class="w-14 h-14 rounded-2xl bg-creamDark border border-amber-200 flex items-center justify-center text-3xl group-hover:scale-105 transition-transform">
+                                    ${sc.icon}
+                                </div>
+                                <div class="text-right">
+                                    <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full ${sc.diffColor}">
+                                        ${sc.difficulty}
+                                    </span>
+                                    <div class="text-sm mt-1 tracking-wider">${starsHtml}</div>
+                                </div>
+                            </div>
+                            <div class="text-xs font-cn font-bold text-amber-700">ด่านที่ ${idx + 1} • ${sc.cnTitle}</div>
+                            <h3 class="text-lg font-bold text-charcoal mt-0.5">${sc.title}</h3>
+                            <p class="text-xs sm:text-sm text-gray-600 mt-1.5 mb-5">${sc.subtitle}</p>
+                        </div>
+                        <button onclick="startScenario('${sc.id}')" class="w-full py-3 rounded-xl bg-vermilion hover:bg-vermilionDark text-white font-semibold text-sm shadow-sm transition-colors flex items-center justify-center gap-2">
+                            <span>${earned > 0 ? 'เล่นอีกครั้ง' : 'เริ่มตะลุยด่านนี้'}</span>
+                            <span>→</span>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Reset Modal
+        function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+        function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+        function confirmResetProgress() {
+            progress = { coins: 0, stars: {} };
+            saveProgress();
+            renderScenarioGrid();
+            closeResetModal();
+            showToast('รีเซ็ตความคืบหน้าเรียบร้อยแล้ว', 'info');
+        }
+
+        // ==========================================
+        // 6. ROLEPLAY GAMEPLAY LOGIC
+        // ==========================================
+        function shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function startScenario(scenarioId) {
+            const sc = SCENARIOS.find(s => s.id === scenarioId);
+            if (!sc) return;
+
+            playState = {
+                scenario: sc,
+                turnIndex: 0,
+                hearts: 3,
+                sessionCoins: 0,
+                streak: 0,
+                correctTurns: 0,
+                turnWrongOnce: false,
+                answered: false,
+                builderPool: [],
+                builderSelected: []
+            };
+
+            document.getElementById('stage-scenario-title').textContent = `${sc.icon} ${sc.title}`;
+            document.getElementById('stage-npc-name').textContent = sc.npcName;
+            document.getElementById('play-turn-total').textContent = sc.turns.length;
+
+            navigate('play');
+            renderTurn(true);
+        }
+
+        function renderTurn(autoSpeak = false) {
+            const sc = playState.scenario;
+            const turn = sc.turns[playState.turnIndex];
+            if (!turn) { finishScenario(); return; }
+
+            const showPinyin = document.getElementById('toggle-pinyin').checked;
+            const showNpcThai = document.getElementById('toggle-npc-thai').checked;
+
+            // Update HUD
+            document.getElementById('play-turn-num').textContent = playState.turnIndex + 1;
+            document.getElementById('play-hearts').textContent = '❤️'.repeat(Math.max(0, playState.hearts)) + '🖤'.repeat(3 - Math.max(0, playState.hearts));
+            document.getElementById('play-coins').textContent = playState.sessionCoins;
+            document.getElementById('play-progress-bar').style.width = `${((playState.turnIndex + 1) / sc.turns.length) * 100}%`;
+
+            const streakEl = document.getElementById('play-streak-badge');
+            if (playState.streak >= 2) {
+                streakEl.textContent = `🔥 ${playState.streak}x`;
+                streakEl.classList.remove('hidden');
+            } else {
+                streakEl.classList.add('hidden');
+            }
+
+            // NPC Stage
+            if (!playState.answered) {
+                document.getElementById('npc-avatar-box').innerHTML = getNpcAvatarSVG(sc.avatarType, 'normal');
+            }
+            document.getElementById('npc-hanzi').textContent = turn.npcHanzi;
+            const npcPy = document.getElementById('npc-pinyin');
+            npcPy.textContent = turn.npcPinyin;
+            npcPy.classList.toggle('hidden', !showPinyin);
+
+            const npcTh = document.getElementById('npc-thai');
+            npcTh.textContent = turn.npcThai;
+            npcTh.classList.toggle('hidden', !showNpcThai);
+
+            document.getElementById('play-mission-text').textContent = turn.mission;
+
+            if (autoSpeak) {
+                setTimeout(() => speakChinese(turn.npcHanzi, 0.95), 250);
+            }
+
+            // Hide feedback if not answered
+            if (!playState.answered) {
+                document.getElementById('feedback-box').classList.add('hidden');
+            }
+
+            // Render Interaction Mode
+            const choiceBox = document.getElementById('interaction-choice');
+            const builderBox = document.getElementById('interaction-builder');
+
+            if (turn.type === 'choice') {
+                choiceBox.classList.remove('hidden');
+                builderBox.classList.add('hidden');
+
+                // Shuffle options once per turn
+                if (!turn._shuffledOpts) {
+                    turn._shuffledOpts = shuffle(turn.options);
+                }
+
+                choiceBox.innerHTML = turn._shuffledOpts.map((opt, idx) => `
+                    <div class="flex items-stretch gap-2">
+                        <button onclick="selectChoice(${idx}, this)" ${playState.answered ? 'disabled' : ''}
+                            class="choice-btn flex-1 text-left p-4 rounded-2xl bg-white border-2 border-amber-100 hover:border-vermilion hover:bg-red-50/40 shadow-xs transition-all">
+                            <div class="text-lg sm:text-xl font-cn font-bold text-charcoal">${opt.hz}</div>
+                            ${showPinyin ? `<div class="text-xs sm:text-sm text-amber-700 font-medium mt-0.5">${opt.py}</div>` : ''}
+                        </button>
+                        <button onclick="speakChinese('${opt.hz.replace(/'/g, "\\'")}', 0.92)" title="ฟังเสียงตัวเลือกนี้"
+                            class="px-3.5 rounded-2xl bg-white border-2 border-amber-100 hover:border-amber-300 hover:bg-amber-50 text-vermilion text-lg transition-colors flex items-center justify-center shrink-0">
+                            🔊
+                        </button>
+                    </div>
+                `).join('');
+            } else {
+                choiceBox.classList.add('hidden');
+                builderBox.classList.remove('hidden');
+
+                if (playState.builderPool.length === 0 && playState.builderSelected.length === 0) {
+                    playState.builderPool = shuffle(turn.tiles.map((t, i) => ({ ...t, uid: i })));
+                }
+                renderBuilderUI(showPinyin);
+            }
+        }
+
+        function speakNpc(rate) {
+            const turn = playState.scenario.turns[playState.turnIndex];
+            if (turn) speakChinese(turn.npcHanzi, rate);
+        }
+
+        // --- Choice Handler ---
+        function selectChoice(optIdx, btnEl) {
+            if (playState.answered) return;
+            const turn = playState.scenario.turns[playState.turnIndex];
+            const opt = turn._shuffledOpts[optIdx];
+
+            if (opt.correct) {
+                playState.answered = true;
+                btnEl.classList.remove('border-amber-100', 'bg-white');
+                btnEl.classList.add('border-jade', 'bg-emerald-50');
+                handleCorrectTurn(turn);
+            } else {
+                btnEl.classList.remove('border-amber-100', 'bg-white');
+                btnEl.classList.add('border-vermilion', 'bg-red-50', 'animate-shake');
+                handleWrongTurn(turn, opt.wrongExplain || `ประโยคนี้แปลว่า "${opt.th}"`);
+            }
+        }
+
+        // --- Sentence Builder Handlers ---
+        function renderBuilderUI(showPinyin) {
+            const ansZone = document.getElementById('builder-answer-zone');
+            const bankZone = document.getElementById('builder-bank');
+            const checkBtn = document.getElementById('btn-check-builder');
+
+            if (playState.builderSelected.length === 0) {
+                ansZone.innerHTML = `<span class="text-xs text-gray-400">แตะคำศัพท์ด้านล่างเพื่อเรียงเป็นประโยค...</span>`;
+            } else {
+                ansZone.innerHTML = playState.builderSelected.map((t, idx) => `
+                    <button onclick="removeBuilderTile(${idx})" ${playState.answered ? 'disabled' : ''}
+                        class="px-3.5 py-2 rounded-xl bg-vermilion text-white shadow-sm hover:bg-vermilionDark transition-transform active:scale-95 text-center">
+                        <div class="text-base sm:text-lg font-cn font-bold leading-tight">${t.hz}</div>
+                        ${showPinyin ? `<div class="text-[11px] text-amber-200">${t.py}</div>` : ''}
+                    </button>
+                `).join('');
+            }
+
+            bankZone.innerHTML = playState.builderPool.map((t, idx) => `
+                <button onclick="addBuilderTile(${idx})" ${playState.answered ? 'disabled' : ''}
+                    class="px-3.5 py-2 rounded-xl bg-creamDark border-2 border-amber-200 hover:border-vermilion text-charcoal shadow-xs transition-transform active:scale-95 text-center">
+                    <div class="text-base sm:text-lg font-cn font-bold leading-tight">${t.hz}</div>
+                    ${showPinyin ? `<div class="text-[11px] text-amber-700">${t.py}</div>` : ''}
+                </button>
+            `).join('');
+
+            checkBtn.disabled = playState.builderSelected.length === 0 || playState.answered;
+        }
+
+        function addBuilderTile(poolIdx) {
+            if (playState.answered) return;
+            playSfx('tap');
+            const [tile] = playState.builderPool.splice(poolIdx, 1);
+            playState.builderSelected.push(tile);
+            renderBuilderUI(document.getElementById('toggle-pinyin').checked);
+        }
+
+        function removeBuilderTile(selIdx) {
+            if (playState.answered) return;
+            playSfx('tap');
+            const [tile] = playState.builderSelected.splice(selIdx, 1);
+            playState.builderPool.push(tile);
+            renderBuilderUI(document.getElementById('toggle-pinyin').checked);
+        }
+
+        function resetBuilder() {
+            if (playState.answered) return;
+            playSfx('tap');
+            const turn = playState.scenario.turns[playState.turnIndex];
+            playState.builderSelected = [];
+            playState.builderPool = shuffle(turn.tiles.map((t, i) => ({ ...t, uid: i })));
+            renderBuilderUI(document.getElementById('toggle-pinyin').checked);
+        }
+
+        function checkBuilderAnswer() {
+            if (playState.answered) return;
+            const turn = playState.scenario.turns[playState.turnIndex];
+            const userSentence = playState.builderSelected.map(t => t.hz).join('');
+
+            if (userSentence === turn.correctHanzi) {
+                playState.answered = true;
+                renderBuilderUI(document.getElementById('toggle-pinyin').checked);
+                handleCorrectTurn(turn);
+            } else {
+                const ansZone = document.getElementById('builder-answer-zone');
+                ansZone.classList.add('animate-shake');
+                setTimeout(() => ansZone.classList.remove('animate-shake'), 400);
+                handleWrongTurn(turn, 'ลำดับคำยังไม่ถูกต้อง ลองแตะคำเพื่อสลับตำแหน่งดูอีกครั้งนะ!');
+            }
+        }
+
+        // --- Feedback Handlers ---
+        function handleCorrectTurn(turn) {
+            playSfx('correct');
+            speakChinese(turn.correctHanzi, 0.95);
+
+            document.getElementById('npc-avatar-box').innerHTML = getNpcAvatarSVG(playState.scenario.avatarType, 'happy');
+
+            if (!playState.turnWrongOnce) playState.correctTurns++;
+            playState.streak++;
+            const earnedCoins = 20;
+            playState.sessionCoins += earnedCoins;
+            document.getElementById('play-coins').textContent = playState.sessionCoins;
+            showCoinPop(`+${earnedCoins} ¥`);
+
+            const fb = document.getElementById('feedback-box');
+            fb.className = 'rounded-2xl p-4 sm:p-5 border-2 border-jade bg-emerald-50/90 shadow-sm space-y-3 animate-fade-in';
+            document.getElementById('feedback-icon').textContent = '🎉';
+            document.getElementById('feedback-title').textContent = 'ยอดเยี่ยม! พูดได้เป็นธรรมชาติมาก';
+            document.getElementById('feedback-title').className = 'font-bold text-base text-emerald-800';
+            document.getElementById('feedback-desc').innerHTML = `<span class="font-cn font-bold text-charcoal">${turn.correctHanzi}</span> (${turn.correctPinyin}) = "${turn.correctThai}"`;
+
+            const speakBtn = document.getElementById('feedback-speak-btn');
+            speakBtn.classList.remove('hidden');
+            speakBtn.onclick = () => speakChinese(turn.correctHanzi, 0.9);
+
+            // Vocab Breakdown
+            const vocabBox = document.getElementById('feedback-vocab');
+            const vocabList = document.getElementById('feedback-vocab-list');
+            if (turn.vocab && turn.vocab.length > 0) {
+                vocabBox.classList.remove('hidden');
+                vocabList.innerHTML = turn.vocab.map(v => `
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-xs">
+                        <strong class="font-cn text-charcoal">${v.hz}</strong>
+                        <span class="text-amber-700">(${v.py})</span>
+                        <span class="text-gray-600">= ${v.th}</span>
+                    </span>
+                `).join('');
+            } else {
+                vocabBox.classList.add('hidden');
+            }
+
+            const actionBtn = document.getElementById('btn-feedback-action');
+            actionBtn.textContent = playState.turnIndex + 1 < playState.scenario.turns.length ? 'บทสนทนาถัดไป →' : 'ดูสรุปผลด่านนี้ 🏆';
+            actionBtn.className = 'px-6 py-2.5 rounded-xl bg-jade hover:bg-emerald-600 text-white font-semibold text-sm shadow-sm transition-colors';
+            actionBtn.onclick = nextTurn;
+        }
+
+        function handleWrongTurn(turn, explanation) {
+            playSfx('wrong');
+            playState.streak = 0;
+            if (!playState.turnWrongOnce) {
+                playState.turnWrongOnce = true;
+                if (playState.hearts > 0) playState.hearts--;
+            }
+            document.getElementById('play-hearts').textContent = '❤️'.repeat(Math.max(0, playState.hearts)) + '🖤'.repeat(3 - Math.max(0, playState.hearts));
+            document.getElementById('npc-avatar-box').innerHTML = getNpcAvatarSVG(playState.scenario.avatarType, 'confused');
+
+            const fb = document.getElementById('feedback-box');
+            fb.className = 'rounded-2xl p-4 sm:p-5 border-2 border-vermilion/60 bg-red-50/90 shadow-sm space-y-3 animate-fade-in';
+            document.getElementById('feedback-icon').textContent = '🤔';
+            document.getElementById('feedback-title').textContent = 'เอ๊ะ! ยังไม่ตรงกับเป้าหมายนะ';
+            document.getElementById('feedback-title').className = 'font-bold text-base text-vermilion';
+            document.getElementById('feedback-desc').textContent = explanation;
+
+            document.getElementById('feedback-speak-btn').classList.add('hidden');
+            document.getElementById('feedback-vocab').classList.add('hidden');
+
+            const actionBtn = document.getElementById('btn-feedback-action');
+            actionBtn.textContent = 'ลองตอบอีกครั้ง';
+            actionBtn.className = 'px-5 py-2 rounded-xl bg-vermilion hover:bg-vermilionDark text-white font-semibold text-sm shadow-sm transition-colors';
+            actionBtn.onclick = () => {
+                fb.classList.add('hidden');
+                document.getElementById('npc-avatar-box').innerHTML = getNpcAvatarSVG(playState.scenario.avatarType, 'normal');
+            };
+        }
+
+        function showCoinPop(text) {
+            const c = document.getElementById('coin-pop-container');
+            const el = document.createElement('div');
+            el.className = 'text-base font-extrabold text-amberLantern animate-coin-pop whitespace-nowrap';
+            el.textContent = text;
+            c.appendChild(el);
+            setTimeout(() => el.remove(), 950);
+        }
+
+        function nextTurn() {
+            // Clear shuffled cache & builder state for next turn
+            playState.turnIndex++;
+            playState.answered = false;
+            playState.turnWrongOnce = false;
+            playState.builderPool = [];
+            playState.builderSelected = [];
+
+            if (playState.turnIndex >= playState.scenario.turns.length) {
+                finishScenario();
+            } else {
+                renderTurn(true);
+            }
+        }
+
+        // ==========================================
+        // 7. SUMMARY SCREEN
+        // ==========================================
+        function finishScenario() {
+            playSfx('win');
+            const sc = playState.scenario;
+            const total = sc.turns.length;
+            const acc = Math.round((playState.correctTurns / total) * 100);
+
+            // Calculate Stars (1 to 3)
+            let stars = 1;
+            if (playState.hearts === 3) stars = 3;
+            else if (playState.hearts === 2) stars = 2;
+
+            // Save progress
+            progress.coins += playState.sessionCoins;
+            const prevStars = progress.stars[sc.id] || 0;
+            if (stars > prevStars) progress.stars[sc.id] = stars;
+            saveProgress();
+
+            document.getElementById('summary-stars').innerHTML = '⭐'.repeat(stars) + '<span class="opacity-25">⭐</span>'.repeat(3 - stars);
+            document.getElementById('summary-title').textContent = stars === 3 ? 'ยอดเยี่ยม! สื่อสารคล่องเหมือนเจ้าถิ่น' : 'ผ่านด่านสำเร็จ!';
+            document.getElementById('summary-subtitle').textContent = `ด่าน: ${sc.title} (${sc.cnTitle})`;
+            document.getElementById('summary-coins').textContent = playState.sessionCoins;
+            document.getElementById('summary-acc').textContent = acc;
+
+            document.getElementById('btn-replay-stage').onclick = () => startScenario(sc.id);
+
+            // Recap list
+            const recap = document.getElementById('summary-recap-list');
+            recap.innerHTML = sc.turns.map(t => `
+                <div class="py-3 flex items-center justify-between gap-3">
+                    <div>
+                        <div class="text-base sm:text-lg font-cn font-bold text-charcoal">${t.correctHanzi}</div>
+                        <div class="text-xs text-amber-700 font-medium">${t.correctPinyin}</div>
+                        <div class="text-sm text-gray-700 mt-0.5">${t.correctThai}</div>
+                    </div>
+                    <button onclick="speakChinese('${t.correctHanzi.replace(/'/g, "\\'")}', 0.9)" class="p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-vermilion border border-amber-200 transition-colors shrink-0" title="ฟังเสียง">
+                        🔊
+                    </button>
+                </div>
+            `).join('');
+
+            navigate('summary');
+        }
+
+        // ==========================================
+        // 8. PHRASEBOOK (คลังประโยคเอาตัวรอด)
+        // ==========================================
+        function openPhrasebook() {
+            phraseFilter = 'all';
+            document.getElementById('phrase-search').value = '';
+            renderPhraseFilters();
+            renderPhrasebook();
+            navigate('phrasebook');
+        }
+
+        function renderPhraseFilters() {
+            const box = document.getElementById('phrase-filters');
+            const items = [{ id: 'all', icon: '🏮', title: 'ทั้งหมด' }, ...SCENARIOS];
+            box.innerHTML = items.map(it => `
+                <button onclick="setPhraseFilter('${it.id}')"
+                    class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold border transition-colors ${
+                        phraseFilter === it.id
+                        ? 'bg-vermilion text-white border-vermilion shadow-xs'
+                        : 'bg-white text-gray-700 border-amber-200 hover:bg-amber-50'
+                    }">
+                    ${it.icon} ${it.title}
+                </button>
+            `).join('');
+        }
+
+        function setPhraseFilter(id) {
+            phraseFilter = id;
+            renderPhraseFilters();
+            renderPhrasebook();
+        }
+
+        function renderPhrasebook() {
+            const q = document.getElementById('phrase-search').value.trim().toLowerCase();
+            let list = [];
+            SCENARIOS.forEach(sc => {
+                if (phraseFilter !== 'all' && sc.id !== phraseFilter) return;
+                sc.turns.forEach(t => {
+                    list.push({
+                        scIcon: sc.icon,
+                        scTitle: sc.title,
+                        hz: t.correctHanzi,
+                        py: t.correctPinyin,
+                        th: t.correctThai
+                    });
+                });
+            });
+
+            if (q) {
+                list = list.filter(item =>
+                    item.hz.includes(q) ||
+                    item.py.toLowerCase().includes(q) ||
+                    item.th.toLowerCase().includes(q)
+                );
+            }
+
+            const container = document.getElementById('phrase-list');
+            if (list.length === 0) {
+                container.innerHTML = `<div class="col-span-full text-center py-10 text-gray-500">ไม่พบประโยคที่ค้นหา</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(item => `
+                <div class="bg-white rounded-2xl p-4 border border-amber-100 hover:border-amber-300 shadow-xs flex items-center justify-between gap-3 transition-all">
+                    <div>
+                        <div class="text-[11px] font-semibold text-gray-400 mb-0.5">${item.scIcon} ${item.scTitle}</div>
+                        <div class="text-lg font-cn font-bold text-charcoal">${item.hz}</div>
+                        <div class="text-xs text-amber-700 font-medium">${item.py}</div>
+                        <div class="text-sm text-gray-700 mt-0.5">${item.th}</div>
+                    </div>
+                    <div class="flex flex-col gap-1.5 shrink-0">
+                        <button onclick="speakChinese('${item.hz.replace(/'/g, "\\'")}', 0.95)" class="p-2 rounded-xl bg-red-50 hover:bg-red-100 text-vermilion text-sm transition-colors" title="ฟังปกติ">
+                            🔊
+                        </button>
+                        <button onclick="speakChinese('${item.hz.replace(/'/g, "\\'")}', 0.7)" class="p-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs transition-colors" title="ฟังช้าๆ">
+                            🐢
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // 9. BOOTSTRAP
+        // ==========================================
+        window.onload = function() {
+            loadProgress();
+            renderScenarioGrid();
+        };
+    </script>
+</body>
+</html>
